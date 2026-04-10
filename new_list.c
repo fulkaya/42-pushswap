@@ -3,22 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   new_list.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkangal <mkangal@student.42kocaeli.com.tr> #+#  +:+       +#+        */
+/*   By: fulkaya <fulkaya@student.42kocaeli.com.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-04-07 10:17:57 by mkangal           #+#    #+#             */
-/*   Updated: 2026-04-07 10:17:57 by mkangal          ###   ########.fr       */
+/*   Created: 2026/04/07 10:17:57 by mkangal           #+#    #+#             */
+/*   Updated: 2026/04/10 14:26:28 by fulkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdlib.h>
 
-static void	*ft_free_splited(char **splited, int i)
+static void	*ft_free_splited(char **splited)
 {
-	while (i >= 0)
+	int	i;
+
+	i = 0;
+	while (splited[i])
 	{
 		free (splited[i]);
-		i--;
+		i++;
 	}
 	free(splited);
 	return (NULL);
@@ -34,7 +37,6 @@ static int	ft_helper_new_list(char **splited, int *j, t_list **a)
 		if (!new_node)
 		{
 			ft_lstclear(a);
-			ft_free_splited(splited, (*j - 1));
 			return (0);
 		}
 		ft_lstadd_back(a, new_node);
@@ -62,8 +64,11 @@ t_list	*ft_new_list(const char **argv)
 			return (NULL);
 		}
 		if (ft_helper_new_list(splited, &j, &a) == 0)
+		{
+			ft_free_splited(splited);
 			return (NULL);
-		ft_free_splited(splited, j);
+		}
+		ft_free_splited(splited);
 		i++;
 	}
 	return (a);

@@ -6,7 +6,7 @@
 /*   By: fulkaya <fulkaya@student.42kocaeli.com.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 13:31:19 by mkangal           #+#    #+#             */
-/*   Updated: 2026/03/15 12:38:10 by fulkaya          ###   ########.fr       */
+/*   Updated: 2026/04/10 14:21:48 by fulkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ long	ft_atol(const char *nptr)
 	result = 0;
 	sign = 1;
 	i = 0;
+	if (!nptr)
+		return (0);
 	while ((nptr[i] <= 13 && nptr[i] >= 9) || nptr[i] == 32)
 		i++;
 	if (nptr[i] == '-' || nptr[i] == '+')
@@ -62,12 +64,12 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-void	ft_lstclear(t_list **lst)
+int	ft_lstclear(t_list **lst)
 {
 	t_list	*tmp;
 
 	if (!lst || !*lst)
-		return ;
+		return (0);
 	while (*lst)
 	{
 		tmp = (*lst)->next;
@@ -75,6 +77,7 @@ void	ft_lstclear(t_list **lst)
 		*lst = tmp;
 	}
 	*lst = NULL;
+	return (0);
 }
 
 int	ft_strcmp(const char *s1, const char *s2)

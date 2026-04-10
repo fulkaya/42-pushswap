@@ -6,7 +6,7 @@
 /*   By: fulkaya <fulkaya@student.42kocaeli.com.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/10 19:13:33 by fulkaya           #+#    #+#             */
-/*   Updated: 2026/04/09 17:43:21 by fulkaya          ###   ########.fr       */
+/*   Updated: 2026/04/10 15:20:02 by fulkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ static void	ft_few_input(t_list	**a, t_list **b, t_counter *counter)
 static void	ft_helperinsertion(t_list **a, t_list **b, t_counter *counter)
 {
 	int	i;
-	int	j;
 
 	i = 0;
 	if ((*a)->number < (*b)->number)
@@ -51,12 +50,8 @@ static void	ft_helperinsertion(t_list **a, t_list **b, t_counter *counter)
 		}
 	}
 	ft_pa(b, a, counter);
-	j = 0;
-	while (j < i)
-	{
+	while (i--)
 		ft_rra(a, counter);
-		j++;
-	}
 }
 
 void	ft_insertion(t_list **a, t_list **b, t_counter *counter)

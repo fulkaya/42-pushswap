@@ -6,7 +6,7 @@
 /*   By: fulkaya <fulkaya@student.42kocaeli.com.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 16:27:14 by fulkaya           #+#    #+#             */
-/*   Updated: 2026/04/09 17:44:01 by fulkaya          ###   ########.fr       */
+/*   Updated: 2026/04/11 00:23:24 by fulkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,9 @@ static char	*ft_complexity(float disorder, int sc, t_list *a)
 		complexity = "O(n log n)";
 	else
 	{
-		if (0.2 - disorder > 0 || ft_lstsize(a) <= 10)
+		if (0.2 > disorder || ft_lstsize(a) <= 10)
 			complexity = "O(n²)";
-		else if (0.5 - disorder > 0)
+		else if (0.5 > disorder)
 			complexity = "O(n√n)";
 		else
 			complexity = "O(n log n)";

@@ -6,7 +6,7 @@
 /*   By: fulkaya <fulkaya@student.42kocaeli.com.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/05 13:59:26 by mkangal           #+#    #+#             */
-/*   Updated: 2026/04/06 19:06:54 by fulkaya          ###   ########.fr       */
+/*   Updated: 2026/04/10 14:21:33 by fulkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,6 @@ void		ft_index(t_list *a);
 void		ft_radix(t_list **a, t_list **b, t_counter *counter);
 void		ft_lstadd_back(t_list **lst, t_list *new);
 void		ft_lstadd_front(t_list **lst, t_list *new);
-void		ft_lstclear(t_list **lst);
 void		ft_pa(t_list **head_b, t_list **head_a, t_counter *counter);
 void		ft_pb(t_list **head_a, t_list **head_b, t_counter *counter);
 void		ft_ra(t_list **head_a, t_counter *counter);
@@ -79,6 +78,7 @@ int			ft_printf(const char *format, ...);
 int			ft_putchar(int c);
 int			ft_putstr(char *str);
 int			ft_putnbr(int n);
+int			ft_lstclear(t_list **lst);
 
 t_list		*ft_lstlast(t_list *lst);
 t_list		*ft_lstnew(long number);

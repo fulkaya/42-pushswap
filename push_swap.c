@@ -6,7 +6,7 @@
 /*   By: fulkaya <fulkaya@student.42kocaeli.com.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 19:17:32 by fulkaya           #+#    #+#             */
-/*   Updated: 2026/04/09 17:43:40 by fulkaya          ###   ########.fr       */
+/*   Updated: 2026/04/10 14:39:40 by fulkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,24 +117,24 @@ int	main(int argc, const char *argv[])
 	t_flag		flag;
 	t_counter	counter;
 
-	if (argc > 1)
+	if (argc < 2)
+		return (0);
+	argv++;
+	flag = ft_flag_checker(&argv);
+	if (ft_num_checker(argv) == 0)
+		return (0);
+	a = ft_new_list(argv);
+	if (!a)
 	{
-		argv++;
-		flag = ft_flag_checker(&argv);
-		if (ft_num_checker(argv) == 0)
-			return (0);
-		a = ft_new_list(argv);
-		if (!a)
-		{
-			counter = ft_new_counter();
-			if (flag.bc > 0)
-				ft_bench(0, flag.sc, &counter, a);
-			return (0);
-		}
-		if (ft_int_checker(a) == 0)
-			return (0);
-		b = NULL;
-		ft_walgorithm(&a, &b, flag.sc, flag.bc);
-		ft_lstclear(&a);
+		counter = ft_new_counter();
+		if (flag.bc > 0)
+			ft_bench(0, flag.sc, &counter, a);
+		return (0);
 	}
+	if (ft_int_checker(a) == 0)
+		return (ft_lstclear(&a));
+	b = NULL;
+	ft_walgorithm(&a, &b, flag.sc, flag.bc);
+	ft_lstclear(&a);
+	return (0);
 }
